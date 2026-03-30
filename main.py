@@ -1,5 +1,5 @@
 import streamlit as st
-import PyPDF2
+from pypdf import PdfReader
 import os
 import google.generativeai as genai
 from dotenv import load_dotenv
@@ -12,7 +12,7 @@ model = genai.GenerativeModel("gemini-3-flash-preview")
 
 def read_pdf(uploaded_file):
     text = ""
-    pdf_reader = PyPDF2.PdfReader(uploaded_file)
+    pdf_reader = PdfReader(uploaded_file)
     for page in pdf_reader.pages:
         text += page.extract_text()
     return text
